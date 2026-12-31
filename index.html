@@ -11,5 +11,5 @@ document.getElementById('g').onsubmit=async ev=>{ev.preventDefault();const e=doc
 try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('h').value),'PBKDF2',false,['deriveKey']);
 const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(D.s),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
 html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(D.i)},key,u(D.c)))}catch(x){e.textContent='Špatné heslo.';return}
-document.open();document.write(html);document.close()}})();
+html=html.replace(/<\/body>(?![\s\S]*<\/body>)/i,'<script src="napoje.js"><\/script></body>');if(!html.includes('napoje.js'))html+='<script src="napoje.js"><\/script>';document.open();document.write(html);document.close()}})();
 </script></body></html>
